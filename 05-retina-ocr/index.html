@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retina — AI OCR</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Ctext%20y%3D'.9em'%20font-size%3D'88'%3E%F0%9F%91%81%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="orb" style="width:420px;height:420px;top:-120px;left:-80px"></div>
+<div class="orb" style="width:360px;height:360px;bottom:-140px;right:-90px;animation-delay:-7s"></div>
+
+<div class="wrap">
+  <!-- Top bar -->
+  <header class="topbar reveal">
+    <div class="brand">
+      <div class="brand-mark">R</div>
+      <div class="col">
+        <span class="brand-name">Retina</span>
+        <span class="brand-tag">optical character recognition</span>
+      </div>
+    </div>
+    <span class="pill"><span class="dot"></span><span id="status-pill">Engine ready</span></span>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="eyebrow reveal d1">IMAGE · TO · TEXT</p>
+    <h1 class="hero-title reveal d2">Read text from <span class="gradient-text">any image</span></h1>
+    <p class="hero-sub reveal d3">Drop a screenshot, photo, or scan and Retina extracts the words — right in your browser, no upload, no server. Powered by Tesseract in nine languages.</p>
+  </section>
+
+  <!-- Main two-column layout -->
+  <section class="grid-2 reveal d4">
+    <!-- LEFT: source -->
+    <div class="glass glass-pad panel">
+      <div class="row between center panel-head">
+        <h2 class="panel-title">Source image</h2>
+        <span class="tag-mini mono" id="dims-tag">—</span>
+      </div>
+
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload an image">
+        <input type="file" id="file-input" accept="image/*" hidden>
+        <img id="preview" class="preview hidden" alt="Selected image preview">
+        <div id="drop-empty" class="drop-empty">
+          <div class="drop-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="34" height="34">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="drop-title">Drop an image here</p>
+          <p class="drop-hint">or <span class="drop-link">click to browse</span> · PNG, JPG, WEBP</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="ctrl-lang col">
+          <label for="lang">Recognition language</label>
+          <select id="lang">
+            <option value="eng" selected>English</option>
+            <option value="vie">Vietnamese</option>
+            <option value="fra">French</option>
+            <option value="deu">German</option>
+            <option value="spa">Spanish</option>
+            <option value="chi_sim">Chinese (Simplified)</option>
+            <option value="jpn">Japanese</option>
+          </select>
+        </div>
+        <button id="sample-btn" class="btn btn-ghost sample-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><path d="M12 3v18M3 12h18" stroke-linecap="round"/></svg>
+          Try a sample
+        </button>
+        <button id="run-btn" class="btn btn-primary grow run-btn">
+          <span class="run-label">Extract text</span>
+        </button>
+      </div>
+
+      <!-- progress -->
+      <div id="progress-wrap" class="progress-wrap hidden">
+        <div class="row between center">
+          <span id="progress-label" class="progress-label mono">Recognizing…</span>
+          <span id="progress-pct" class="progress-pct mono">0%</span>
+        </div>
+        <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: output -->
+    <div class="glass glass-pad panel">
+      <div class="row between center panel-head">
+        <h2 class="panel-title">Extracted text</h2>
+        <div class="row" style="gap:8px">
+          <button id="copy-btn" class="btn btn-icon out-btn" title="Copy text" aria-label="Copy text">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          </button>
+          <button id="download-btn" class="btn btn-icon out-btn" title="Download .txt" aria-label="Download as text file">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M5 21h14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="output" class="mono output" spellcheck="false"></div>
+
+      <div class="row between center out-foot">
+        <span id="wordcount" class="mono muted out-count">0 words · 0 chars</span>
+        <span id="confidence" class="mono conf">—</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot reveal d5">
+    <span class="mono muted">Runs 100% in your browser · Tesseract.js · no data leaves this page</span>
+  </footer>
+</div>
+
+<div class="toast-host" id="toast-host"></div>
+<script src="app.js"></script>
+</body>
+</html>

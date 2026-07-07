@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persona — AI Avatar Generator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Ctext%20y%3D'.9em'%20font-size%3D'88'%3E%F0%9F%A7%91%E2%80%8D%F0%9F%8E%A8%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="orb" style="width:460px;height:460px;top:-140px;left:-120px;"></div>
+  <div class="orb" style="width:380px;height:380px;bottom:-120px;right:-100px;animation-delay:-7s;"></div>
+
+  <div class="wrap wrap-wide">
+    <!-- Top bar -->
+    <header class="topbar reveal">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div class="col">
+          <span class="brand-name">Persona</span>
+          <span class="brand-tag">avatar studio</span>
+        </div>
+      </div>
+      <span class="pill"><span class="dot"></span> DiceBear engine · live</span>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero reveal d1">
+      <p class="eyebrow">Generative · Identity</p>
+      <h1 class="hero-title">Your next avatar, <span class="gradient-text">generated</span></h1>
+      <p class="hero-sub">Type a seed, pick a style, and mint an infinite gallery of deterministic avatars. No sign-up, no key — every string becomes a face.</p>
+    </section>
+
+    <!-- Main grid -->
+    <div class="studio">
+      <!-- LEFT control panel -->
+      <aside class="glass glass-pad panel reveal d2">
+        <div class="field">
+          <label for="seed">Seed</label>
+          <div class="seed-row">
+            <input type="text" id="seed" value="Aurora" autocomplete="off" spellcheck="false" placeholder="type anything…">
+            <button class="btn btn-icon dice" id="randomize" title="Randomize seed" aria-label="Randomize">🎲</button>
+          </div>
+          <p class="hint muted">Same seed + style always renders the same face.</p>
+        </div>
+
+        <div class="field">
+          <label>Style</label>
+          <div class="style-grid" id="styleGrid"></div>
+        </div>
+
+        <div class="field">
+          <label>Background</label>
+          <div class="swatches" id="swatches"></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary grow" id="download">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            Download SVG
+          </button>
+          <button class="btn" id="copy">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            Copy URL
+          </button>
+        </div>
+      </aside>
+
+      <!-- CENTER/RIGHT preview -->
+      <main class="stage col">
+        <div class="glass preview-card reveal d3">
+          <div class="preview-frame">
+            <div class="preview-halo"></div>
+            <img id="preview" alt="Current avatar preview" width="320" height="320">
+          </div>
+          <div class="preview-meta">
+            <div class="col">
+              <span class="meta-style mono" id="metaStyle">adventurer</span>
+              <span class="meta-seed muted mono" id="metaSeed">seed: Aurora</span>
+            </div>
+            <code class="meta-url mono" id="metaUrl"></code>
+          </div>
+        </div>
+
+        <div class="variations reveal d4">
+          <div class="var-head">
+            <h3>Variations</h3>
+            <span class="muted mono" id="varMode">across styles</span>
+          </div>
+          <div class="var-grid" id="varGrid"></div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="foot muted reveal d5">
+      Powered by the free <a href="https://dicebear.com" target="_blank" rel="noopener">DiceBear</a> HTTP API · avatars are deterministic &amp; open-source.
+    </footer>
+  </div>
+
+  <div class="toast-host" id="toastHost"></div>
+  <script src="app.js"></script>
+</body>
+</html>

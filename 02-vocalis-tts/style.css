@@ -1,0 +1,153 @@
+:root { --accent: #a855f7; --accent-2: #ec4899; --accent-rgb: 168,85,247; }
+
+/* ============ HERO ============ */
+.hero { margin-bottom: clamp(18px, 3vw, 28px); max-width: 720px; }
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(32px, 5.2vw, 52px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 8px 0 12px;
+}
+.hero-sub { font-size: clamp(15px, 2.4vw, 18px); color: var(--ink-soft); max-width: 560px; }
+
+/* ============ STUDIO CARD ============ */
+.studio { overflow: hidden; }
+
+/* editor with live word-glow overlay */
+.editor-shell { position: relative; }
+.editor-overlay,
+#ttsText {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  letter-spacing: 0;
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+#ttsText {
+  position: relative;
+  min-height: 118px;
+  background: rgba(0,0,0,0.28);
+  z-index: 1;
+}
+/* overlay mirrors the text, sits behind, paints the glowing word */
+.editor-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  color: transparent;
+  overflow: hidden;
+  border: 1px solid transparent;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.editor-overlay.on { opacity: 1; }
+.editor-overlay.on ~ #ttsText,
+.speaking #ttsText { color: rgba(236,237,245,0.28); caret-color: transparent; }
+.editor-overlay mark {
+  background: transparent;
+  color: #fff;
+  position: relative;
+  border-radius: 5px;
+  box-shadow: 0 0 22px rgba(var(--accent-rgb), 0.75);
+  background: linear-gradient(120deg, rgba(var(--accent-rgb),.85), rgba(236,72,153,.75));
+  padding: 1px 2px;
+}
+
+/* ============ WAVEFORM ============ */
+.wave-wrap {
+  position: relative;
+  margin-top: 18px;
+  height: 96px;
+  border-radius: var(--radius-sm);
+  background:
+    radial-gradient(120% 100% at 50% 120%, rgba(var(--accent-rgb),0.14), transparent 70%),
+    rgba(0,0,0,0.32);
+  border: 1px solid var(--stroke);
+  overflow: hidden;
+}
+#wave { width: 100%; height: 100%; display: block; }
+.wave-badge {
+  position: absolute; top: 10px; right: 12px;
+  font-size: 10px; letter-spacing: 0.22em;
+  padding: 4px 9px; border-radius: 999px;
+  color: var(--ink-mute);
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--stroke);
+  transition: color .3s ease, border-color .3s ease, background .3s ease;
+}
+.wave-badge.live {
+  color: #fff;
+  border-color: rgba(var(--accent-rgb),0.6);
+  background: linear-gradient(120deg, rgba(var(--accent-rgb),.35), rgba(236,72,153,.25));
+}
+
+/* ============ PRESET CHIPS ============ */
+#presetRow { gap: 9px; }
+
+/* ============ CONTROLS ============ */
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 18px 22px;
+  margin-top: 22px;
+  align-items: start;
+}
+.slider-cell { justify-content: flex-start; }
+.badge {
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(var(--accent-rgb), 0.18);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
+  min-width: 42px;
+  text-align: center;
+}
+
+/* ============ TRANSPORT ============ */
+.transport {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--stroke);
+  gap: 12px;
+}
+.btn.playing {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #fff; border: none;
+  box-shadow: var(--glow);
+}
+
+/* ============ FEATURE STRIP ============ */
+.feature-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 22px;
+}
+.feat { transition: transform .25s ease, border-color .25s ease; }
+.feat:hover { transform: translateY(-4px); border-color: var(--stroke-2); }
+.feat-ico { font-size: 26px; margin-bottom: 10px; }
+.feat h3 { font-size: 18px; margin-bottom: 6px; }
+.feat p { font-size: 14px; margin: 0; }
+
+.foot { text-align: center; margin-top: 34px; font-size: 12px; letter-spacing: 0.12em; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 860px) {
+  .controls-grid { grid-template-columns: 1fr 1fr; }
+  .ctrl-voice { grid-column: 1 / -1; }
+  .feature-strip { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .controls-grid { grid-template-columns: 1fr; }
+  .transport .grow { display: none; }
+  #copyBtn { width: 100%; }
+  .transport { flex-direction: column; align-items: stretch; }
+  .transport .btn { width: 100%; }
+}

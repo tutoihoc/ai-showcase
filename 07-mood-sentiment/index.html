@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood — AI Sentiment Analyzer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Ctext%20y%3D'.9em'%20font-size%3D'88'%3E%F0%9F%92%97%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+
+<div class="wrap">
+
+  <!-- Top bar -->
+  <header class="topbar reveal">
+    <div class="brand">
+      <div class="brand-mark">M</div>
+      <div>
+        <div class="brand-name">Mood</div>
+        <div class="brand-tag">sentiment analysis</div>
+      </div>
+    </div>
+    <div class="pill"><span class="dot"></span> On-device · no API</div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero reveal d1">
+    <div class="eyebrow">TONE · EMOTION · NLP</div>
+    <h1>Read the <span class="gradient-text">feeling</span> behind the words</h1>
+    <p>Paste any message, review, or note. Mood scores its sentiment and maps the emotions inside it — entirely in your browser, instantly.</p>
+  </section>
+
+  <!-- Main grid -->
+  <div class="grid">
+
+    <!-- LEFT: input -->
+    <section class="glass glass-pad reveal d2">
+      <div class="panel-head">
+        <div class="panel-title">Your text</div>
+        <div class="panel-sub">Input</div>
+      </div>
+
+      <div class="samples" id="samples">
+        <button class="chip" data-sample="positive">😊 Positive review</button>
+        <button class="chip" data-sample="angry">😤 Angry complaint</button>
+        <button class="chip" data-sample="neutral">😐 Neutral note</button>
+        <button class="chip" data-sample="excited">🎉 Excited announcement</button>
+      </div>
+
+      <textarea id="input" placeholder="Type or paste something to analyze…"></textarea>
+
+      <div class="count-row">
+        <span class="count" id="count">0 words</span>
+        <button class="btn btn-primary" id="analyze">
+          <span id="analyze-label">Analyze</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- RIGHT: results -->
+    <section class="glass glass-pad reveal d3">
+      <div class="panel-head">
+        <div class="panel-title">Analysis</div>
+        <div class="panel-sub">Result</div>
+      </div>
+
+      <!-- Gauge -->
+      <div class="gauge-wrap">
+        <div class="gauge">
+          <svg viewBox="0 0 200 118" aria-hidden="true">
+            <defs>
+              <linearGradient id="arcGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%"  stop-color="#fb5b7a"/>
+                <stop offset="50%" stop-color="#d6b25e"/>
+                <stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+            <!-- track -->
+            <path d="M14 104 A86 86 0 0 1 186 104" fill="none"
+                  stroke="rgba(255,255,255,0.08)" stroke-width="16" stroke-linecap="round"/>
+            <!-- colored arc -->
+            <path d="M14 104 A86 86 0 0 1 186 104" fill="none"
+                  stroke="url(#arcGrad)" stroke-width="16" stroke-linecap="round" opacity="0.9"/>
+            <!-- ticks -->
+            <line class="gauge-tick" x1="100" y1="18" x2="100" y2="30"/>
+            <line class="gauge-tick" x1="28"  y1="60" x2="38"  y2="66"/>
+            <line class="gauge-tick" x1="172" y1="60" x2="162" y2="66"/>
+            <!-- needle -->
+            <g class="needle" id="needle">
+              <line x1="100" y1="104" x2="100" y2="30" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="100" cy="104" r="8" fill="#fff"/>
+              <circle cx="100" cy="104" r="4" fill="var(--bg)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="score-block">
+          <div class="score-value" id="score">0.00</div>
+          <div class="score-label" id="score-label"><span class="ldot"></span><span id="label-text">Neutral</span></div>
+        </div>
+      </div>
+
+      <!-- Emotions -->
+      <div class="emotions" id="emotions">
+        <div class="emotion e-joy">
+          <div class="emotion-top">
+            <span class="emotion-name"><span class="emotion-emoji">😊</span> Joy</span>
+            <span class="emotion-val" data-val="joy">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" data-bar="joy"></div></div>
+        </div>
+        <div class="emotion e-anger">
+          <div class="emotion-top">
+            <span class="emotion-name"><span class="emotion-emoji">😠</span> Anger</span>
+            <span class="emotion-val" data-val="anger">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" data-bar="anger"></div></div>
+        </div>
+        <div class="emotion e-sadness">
+          <div class="emotion-top">
+            <span class="emotion-name"><span class="emotion-emoji">😢</span> Sadness</span>
+            <span class="emotion-val" data-val="sadness">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" data-bar="sadness"></div></div>
+        </div>
+        <div class="emotion e-fear">
+          <div class="emotion-top">
+            <span class="emotion-name"><span class="emotion-emoji">😨</span> Fear</span>
+            <span class="emotion-val" data-val="fear">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" data-bar="fear"></div></div>
+        </div>
+        <div class="emotion e-surprise">
+          <div class="emotion-top">
+            <span class="emotion-name"><span class="emotion-emoji">😲</span> Surprise</span>
+            <span class="emotion-val" data-val="surprise">0%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" data-bar="surprise"></div></div>
+        </div>
+      </div>
+
+      <!-- Highlighted text -->
+      <div class="highlight-block">
+        <div class="panel-head" style="margin-bottom:10px">
+          <div class="panel-sub">Scored words</div>
+          <button class="btn btn-ghost" id="copy" style="padding:7px 12px;font-size:13px">Copy result</button>
+        </div>
+        <div class="highlight-out" id="highlight"></div>
+        <div class="legend">
+          <span><span class="sw p"></span> positive</span>
+          <span><span class="sw n"></span> negative</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="toast-host" id="toast-host"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

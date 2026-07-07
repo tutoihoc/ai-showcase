@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lingua — AI Translator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Ctext%20y%3D'.9em'%20font-size%3D'88'%3E%F0%9F%8C%90%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- depth orbs -->
+  <div class="orb" style="top:-120px; left:-80px; width:420px; height:420px;"></div>
+  <div class="orb" style="top:40%; left:80%; width:340px; height:340px; animation-delay:-6s;"></div>
+
+  <div class="wrap">
+    <!-- Top bar -->
+    <header class="topbar reveal">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div class="col">
+          <span class="brand-name">Lingua</span>
+          <span class="brand-tag">neural translate</span>
+        </div>
+      </div>
+      <span class="pill" id="statusPill"><span class="dot"></span> API online</span>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero reveal d1">
+      <p class="eyebrow">AI · 100+ Languages</p>
+      <h1 class="hero-title">
+        Translate anything,<br><span class="gradient-text">instantly</span>
+      </h1>
+      <p class="hero-sub">Real-time neural translation across twelve languages — type, detect, speak, and copy. No sign-in, no friction.</p>
+    </section>
+
+    <!-- Quick pairs -->
+    <div class="pairs reveal d2" id="pairs">
+      <button class="chip" data-from="en" data-to="vi">EN → VI</button>
+      <button class="chip" data-from="en" data-to="ja">EN → JA</button>
+      <button class="chip" data-from="vi" data-to="en">VI → EN</button>
+      <button class="chip" data-from="ja" data-to="en">JA → EN</button>
+      <button class="chip" data-from="en" data-to="zh-CN">EN → ZH</button>
+    </div>
+
+    <!-- Translator -->
+    <section class="glass glass-pad translator reveal d3">
+      <div class="panels">
+        <!-- SOURCE -->
+        <div class="panel">
+          <div class="panel-head">
+            <select id="fromLang" aria-label="Source language"></select>
+            <span class="detect-hint" id="detectHint">Auto-detect on</span>
+          </div>
+          <textarea id="input" class="io" placeholder="Type or paste text to translate…" spellcheck="false"></textarea>
+          <div class="panel-foot">
+            <span class="count mono" id="count">0 / 5000</span>
+            <div class="foot-actions">
+              <button class="btn btn-ghost btn-sm" id="clearBtn">Clear</button>
+              <button class="btn btn-ghost btn-sm" id="sampleBtn">Paste sample</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SWAP -->
+        <button class="swap" id="swapBtn" aria-label="Swap languages" title="Swap languages">⇄</button>
+
+        <!-- TARGET -->
+        <div class="panel">
+          <div class="panel-head">
+            <select id="toLang" aria-label="Target language"></select>
+            <span class="detect-hint" id="targetMeta">translation</span>
+          </div>
+          <div class="io out" id="output" tabindex="0" aria-live="polite"></div>
+          <div class="skeleton out-skel hidden" id="outSkel">
+            <div class="sk-line"></div><div class="sk-line"></div><div class="sk-line short"></div>
+          </div>
+          <div class="panel-foot">
+            <span class="err-note hidden" id="errNote"></span>
+            <div class="foot-actions push">
+              <button class="btn btn-ghost btn-sm" id="copyBtn">Copy</button>
+              <button class="btn btn-ghost btn-sm" id="listenBtn">🔊 Listen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="translate-row">
+        <button class="btn btn-primary translate-btn" id="translateBtn">
+          <span class="tb-label">Translate</span>
+          <span class="spinner tb-spin hidden"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Try these -->
+    <section class="examples reveal d4">
+      <p class="eyebrow examples-eyebrow">Try these</p>
+      <div class="ex-grid" id="examples">
+        <button class="glass glass-pad ex-card" data-from="en" data-to="ja"
+          data-text="Where is the nearest train station?">
+          <span class="ex-pair mono">EN → JA</span>
+          <span class="ex-text">Where is the nearest train station?</span>
+        </button>
+        <button class="glass glass-pad ex-card" data-from="en" data-to="es"
+          data-text="Could I have the menu, please?">
+          <span class="ex-pair mono">EN → ES</span>
+          <span class="ex-text">Could I have the menu, please?</span>
+        </button>
+        <button class="glass glass-pad ex-card" data-from="en" data-to="fr"
+          data-text="Thank you so much for your help today.">
+          <span class="ex-pair mono">EN → FR</span>
+          <span class="ex-text">Thank you so much for your help today.</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-host" id="toastHost"></div>
+  <script src="app.js"></script>
+</body>
+</html>

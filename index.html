@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether Studio — AI Showcase</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Ctext%20y%3D'.9em'%20font-size%3D'88'%3E%E2%9C%A8%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="orb" style="width:520px;height:520px;top:-160px;left:-120px;"></div>
+  <div class="orb" style="width:420px;height:420px;top:40%;right:-140px;background:radial-gradient(circle at 30% 30%,rgba(34,211,238,.6),transparent 70%);"></div>
+
+  <div class="wrap">
+    <div class="topbar reveal">
+      <div class="brand">
+        <div class="brand-mark">Æ</div>
+        <div>
+          <div class="brand-name">Aether Studio</div>
+          <div class="brand-tag">ai showcase · 10 apps</div>
+        </div>
+      </div>
+      <span class="pill"><span class="dot"></span> front-end only · no keys</span>
+    </div>
+
+    <header class="hero">
+      <span class="eyebrow reveal d1">A collection of beautiful AI demos</span>
+      <h1 class="reveal d2">Ten <span class="gradient-text">AI-like</span> apps, one design language.</h1>
+      <p class="reveal d3">Lightweight, static front-ends built to show off — ready to drop onto a HuggingFace Space or ModelScope. Dark glass, neon accents, real interactions, zero backend.</p>
+      <div class="stats reveal d4">
+        <div><b class="gradient-text">10</b><span>Apps</span></div>
+        <div><b class="gradient-text">100%</b><span>Static</span></div>
+        <div><b class="gradient-text">0</b><span>API keys</span></div>
+        <div><b class="gradient-text">1</b><span>Design system</span></div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- cards injected -->
+    </main>
+
+    <footer>
+      <p>Built with <span class="mono">HTML · Tailwind · vanilla JS</span> — glassmorphism design system shared across every app.</p>
+    </footer>
+  </div>
+
+  <script>
+    const APPS = [
+      { n:'01', dir:'01-lingua-translate',  ico:'🌐', name:'Lingua',  desc:'Neural translator across 100+ languages with instant playback.', tech:'MyMemory API', c1:'99,102,241',  c2:'34,211,238' },
+      { n:'02', dir:'02-vocalis-tts',       ico:'🔊', name:'Vocalis', desc:'Turn text into natural speech with a live neon waveform.', tech:'Web Speech',  c1:'168,85,247',  c2:'236,72,153' },
+      { n:'03', dir:'03-echo-stt',          ico:'🎙️', name:'Echo',    desc:'Real-time speech-to-text with a reactive mic visualizer.', tech:'Web Speech',  c1:'16,185,129',  c2:'45,212,191' },
+      { n:'04', dir:'04-lumina-imagegen',   ico:'🎨', name:'Lumina',  desc:'Text-to-image generation with styles, ratios and a gallery.', tech:'Pollinations', c1:'217,70,239', c2:'251,146,60' },
+      { n:'05', dir:'05-retina-ocr',        ico:'👁️', name:'Retina',  desc:'Read text out of any image — 100% inside the browser.', tech:'Tesseract.js', c1:'245,158,11', c2:'251,146,60' },
+      { n:'06', dir:'06-digest-summarizer', ico:'📝', name:'Digest',  desc:'Extractive summaries with keywords and reading-time stats.', tech:'On-device NLP', c1:'14,165,233', c2:'59,130,246' },
+      { n:'07', dir:'07-mood-sentiment',    ico:'💗', name:'Mood',    desc:'Sentiment gauge and emotion breakdown from any text.', tech:'AFINN lexicon', c1:'244,63,94',  c2:'168,85,247' },
+      { n:'08', dir:'08-persona-avatar',    ico:'🧑‍🎨', name:'Persona', desc:'Generate endless avatars across a dozen art styles.', tech:'DiceBear',   c1:'132,204,22',  c2:'34,211,238' },
+      { n:'09', dir:'09-nexus-chat',        ico:'💬', name:'Nexus',   desc:'A polished chat assistant with markdown and typing states.', tech:'Pollinations', c1:'59,130,246', c2:'139,92,246' },
+      { n:'10', dir:'10-cutout-bgremove',   ico:'✂️', name:'Cutout',  desc:'Remove image backgrounds locally with a before/after slider.', tech:'imgly · ONNX', c1:'20,184,166', c2:'52,211,153' },
+    ];
+    const grid = document.querySelector('.grid');
+    APPS.forEach((a, i) => {
+      const el = document.createElement('a');
+      el.href = a.dir + '/index.html';
+      el.className = 'card glass reveal d' + (Math.min(6, (i%6)+1));
+      el.style.setProperty('--c1', a.c1);
+      el.style.setProperty('--c2', a.c2);
+      el.innerHTML = `
+        <div class="glow"></div>
+        <div class="row between center">
+          <div class="ico">${a.ico}</div>
+          <span class="idx">${a.n} / 10</span>
+        </div>
+        <h3>${a.name}</h3>
+        <p class="desc">${a.desc}</p>
+        <div class="foot">
+          <span class="tech">${a.tech}</span>
+          <span class="go">Open →</span>
+        </div>`;
+      grid.appendChild(el);
+    });
+  </script>
+</body>
+</html>

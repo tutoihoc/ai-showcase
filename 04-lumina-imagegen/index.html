@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina — AI Image Generator</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Ctext%20y%3D'.9em'%20font-size%3D'88'%3E%F0%9F%8E%A8%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="orb" style="width:520px;height:520px;top:-160px;left:-120px;"></div>
+<div class="orb" style="width:420px;height:420px;bottom:-140px;right:-100px;animation-delay:-7s;background:radial-gradient(circle at 30% 30%,rgba(251,146,60,.6),transparent 70%);"></div>
+
+<div class="wrap">
+
+  <!-- ============ TOP BAR ============ -->
+  <header class="topbar reveal">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div>
+        <div class="brand-name">Lumina</div>
+        <div class="brand-tag">image synthesis</div>
+      </div>
+    </div>
+    <div class="pill"><span class="dot"></span> flux · online</div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero reveal d1">
+    <div class="eyebrow">TEXT · TO · IMAGE</div>
+    <h1 class="hero-title display">Imagine it. <span class="gradient-text">Generate it.</span></h1>
+    <p class="hero-sub">A luminous text-to-image studio powered by the FLUX model. Describe any scene, pick a look, and render high-fidelity art in seconds — no keys, no limits.</p>
+  </section>
+
+  <!-- ============ STUDIO GRID ============ -->
+  <section class="studio">
+
+    <!-- ---- CONTROL PANEL ---- -->
+    <aside class="glass glass-pad control reveal d2">
+      <div class="col" style="gap:22px;">
+
+        <div class="col" style="gap:10px;">
+          <label for="prompt">Prompt</label>
+          <textarea id="prompt" rows="4" placeholder="Describe the image you want to create…">a bioluminescent forest at night, cinematic, volumetric light, glowing mushrooms, mist, ultra detailed</textarea>
+        </div>
+
+        <div class="col" style="gap:11px;">
+          <label>Style preset</label>
+          <div id="styles" class="chip-row"></div>
+        </div>
+
+        <div class="col" style="gap:11px;">
+          <label>Aspect ratio</label>
+          <div id="ratios" class="segmented"></div>
+        </div>
+
+        <div class="col" style="gap:11px;">
+          <label for="seed">Seed</label>
+          <div class="row center" style="gap:10px;">
+            <input type="number" id="seed" value="42" min="0" max="999999">
+            <button id="randomize" class="btn btn-ghost seed-btn" type="button">🎲 randomize</button>
+          </div>
+        </div>
+
+        <button id="generate" class="btn btn-primary gen-btn" type="button">
+          <span class="gen-label">Generate</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ---- RESULT AREA ---- -->
+    <div class="result-col reveal d3">
+      <div class="glass result-card">
+        <div class="frame" id="frame">
+          <div class="skeleton frame-skel" id="skel"></div>
+          <img id="result" alt="Generated result" />
+          <div class="frame-error hidden" id="errBox">
+            <div class="err-emoji">🌫️</div>
+            <div class="err-msg">Render hiccup — the model was busy.</div>
+            <button id="retry" class="btn" type="button">Try again</button>
+          </div>
+          <div class="frame-badge mono" id="badge">1024 × 1024</div>
+        </div>
+        <div class="toolbar">
+          <button id="download" class="btn btn-ghost tool" type="button" title="Download">⬇ Download</button>
+          <button id="copyPrompt" class="btn btn-ghost tool" type="button" title="Copy prompt">⧉ Copy prompt</button>
+          <button id="regen" class="btn btn-ghost tool" type="button" title="Regenerate">↻ Regenerate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="gallery-wrap reveal d4">
+    <div class="row between center" style="margin-bottom:16px;">
+      <h2 class="gallery-title display">Gallery</h2>
+      <span class="eyebrow">RECENT · RENDERS</span>
+    </div>
+    <div id="gallery" class="gallery"></div>
+  </section>
+
+</div>
+
+<div class="toast-host" id="toastHost"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

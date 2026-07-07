@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vocalis — Neural Text to Speech</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Ctext%20y%3D'.9em'%20font-size%3D'88'%3E%F0%9F%94%8A%3C%2Ftext%3E%3C%2Fsvg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- depth orbs -->
+  <div class="orb" style="width:420px;height:420px;left:-120px;top:-80px;"></div>
+  <div class="orb" style="width:360px;height:360px;right:-100px;bottom:40px;animation-delay:-6s;opacity:.35;"></div>
+
+  <div class="wrap">
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar reveal">
+      <div class="brand">
+        <div class="brand-mark">V</div>
+        <div class="col">
+          <span class="brand-name">Vocalis</span>
+          <span class="brand-tag">text to speech</span>
+        </div>
+      </div>
+      <div class="pill" id="statusPill">
+        <span class="dot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <p class="eyebrow reveal d1">WEB SPEECH · NEURAL VOICES</p>
+      <h1 class="hero-title reveal d2">Give your words<br><span class="gradient-text">a voice.</span></h1>
+      <p class="hero-sub reveal d3">Type anything and Vocalis speaks it back with expressive, natural neural voices — rendered live in your browser. No downloads, no API keys, no waiting.</p>
+    </section>
+
+    <!-- ============ STUDIO CARD ============ -->
+    <section class="glass glass-pad studio reveal d4">
+      <!-- editor + word count -->
+      <div class="row between center" style="margin-bottom:12px;">
+        <label for="ttsText" class="eyebrow" style="letter-spacing:.2em;">YOUR SCRIPT</label>
+        <span class="mono muted" id="charCount" style="font-size:12px;">0 chars</span>
+      </div>
+      <div class="editor-shell">
+        <div class="editor-overlay" id="editorOverlay" aria-hidden="true"></div>
+        <textarea id="ttsText" rows="4" spellcheck="false" placeholder="Type something for Vocalis to speak…">In a world of endless noise, the right voice cuts through. Vocalis turns your text into natural, expressive speech — right in your browser, no downloads, no keys.</textarea>
+      </div>
+
+      <!-- waveform -->
+      <div class="wave-wrap">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <span class="wave-badge mono" id="waveBadge">IDLE</span>
+      </div>
+
+      <!-- voice presets -->
+      <div class="row wrap-gap" id="presetRow" style="margin-top:20px;">
+        <span class="eyebrow" style="align-self:center;letter-spacing:.2em;margin-right:4px;">PRESETS</span>
+      </div>
+
+      <!-- controls grid -->
+      <div class="controls-grid">
+        <div class="ctrl-voice col">
+          <label for="voiceSelect">Voice</label>
+          <select id="voiceSelect" class="mt8"></select>
+        </div>
+
+        <div class="col slider-cell">
+          <div class="row between">
+            <label for="pitch">Pitch</label>
+            <span class="badge mono" id="pitchVal">1.0</span>
+          </div>
+          <input id="pitch" type="range" min="0" max="2" step="0.1" value="1" class="mt8">
+        </div>
+
+        <div class="col slider-cell">
+          <div class="row between">
+            <label for="rate">Rate</label>
+            <span class="badge mono" id="rateVal">1.0</span>
+          </div>
+          <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1" class="mt8">
+        </div>
+
+        <div class="col slider-cell">
+          <div class="row between">
+            <label for="volume">Volume</label>
+            <span class="badge mono" id="volumeVal">1.0</span>
+          </div>
+          <input id="volume" type="range" min="0" max="1" step="0.05" value="1" class="mt8">
+        </div>
+      </div>
+
+      <!-- transport -->
+      <div class="transport row wrap-gap center">
+        <button class="btn btn-primary" id="playBtn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3l9 5-9 5z"/></svg>
+          <span>Play</span>
+        </button>
+        <button class="btn" id="pauseBtn" disabled>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="4" height="12" rx="1"/><rect x="9" y="2" width="4" height="12" rx="1"/></svg>
+          <span>Pause</span>
+        </button>
+        <button class="btn" id="stopBtn" disabled>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="2"/></svg>
+          <span>Stop</span>
+        </button>
+        <div class="grow"></div>
+        <button class="btn btn-ghost" id="copyBtn">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2H4a2 2 0 0 0-2 2v6.5A1.5 1.5 0 0 0 3.5 12"/></svg>
+          <span>Copy text</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ FEATURE STRIP ============ -->
+    <section class="feature-strip reveal d5">
+      <div class="glass glass-pad feat">
+        <div class="feat-ico">⚡</div>
+        <h3>Instant synthesis</h3>
+        <p>Speech renders locally on the Web Speech API — zero network round-trips.</p>
+      </div>
+      <div class="glass glass-pad feat">
+        <div class="feat-ico">🎚️</div>
+        <h3>Full control</h3>
+        <p>Dial in pitch, rate and volume, then lock a preset with one tap.</p>
+      </div>
+      <div class="glass glass-pad feat">
+        <div class="feat-ico">✨</div>
+        <h3>Live word glow</h3>
+        <p>Each word lights up as it's spoken, so you can read along in real time.</p>
+      </div>
+    </section>
+
+    <footer class="foot mono muted reveal d6">VOCALIS · a Web Speech studio · runs entirely in your browser</footer>
+  </div>
+
+  <div class="toast-host" id="toastHost"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus — AI Chat Assistant</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%3E%3Ctext%20y%3D'.9em'%20font-size%3D'88'%3E%F0%9F%92%AC%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="orb" style="width:520px;height:520px;left:-160px;top:-140px;"></div>
+<div class="orb" style="width:420px;height:420px;right:-120px;bottom:-120px;animation-delay:-7s;"></div>
+
+<div class="app-shell">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar glass reveal">
+    <div class="side-brand brand">
+      <div class="brand-mark">N</div>
+      <div>
+        <div class="brand-name">Nexus</div>
+        <div class="brand-tag">ai assistant</div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary new-chat" id="newChatBtn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      New chat
+    </button>
+
+    <div class="side-label eyebrow">Recent</div>
+    <nav class="convo-list" id="convoList">
+      <button class="convo active"><span class="convo-dot"></span>Quantum computing, simply</button>
+      <button class="convo"><span class="convo-dot"></span>Weekend project ideas</button>
+      <button class="convo"><span class="convo-dot"></span>Regex debugging help</button>
+      <button class="convo"><span class="convo-dot"></span>Haiku about the sea</button>
+      <button class="convo"><span class="convo-dot"></span>Explain async / await</button>
+    </nav>
+
+    <div class="side-foot">
+      <div class="side-foot-row">
+        <span class="pill"><span class="dot"></span>openai · online</span>
+      </div>
+      <p class="side-foot-note muted">Nexus can make mistakes. Verify important info.</p>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN CHAT ============ -->
+  <main class="chat glass reveal d1">
+
+    <!-- header -->
+    <header class="chat-head">
+      <div class="chat-head-left">
+        <div class="assistant-avatar">
+          <span class="av-core"></span>
+        </div>
+        <div>
+          <div class="assistant-name">Nexus Assistant</div>
+          <div class="assistant-status" id="assistantStatus">
+            <span class="status-dot"></span> Ready to help
+          </div>
+        </div>
+      </div>
+      <div class="chat-head-right">
+        <span class="pill model-pill"><span class="dot"></span>openai · online</span>
+        <button class="btn btn-icon btn-ghost mobile-menu" id="mobileMenuBtn" aria-label="conversations">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- messages -->
+    <section class="messages" id="messages"></section>
+
+    <!-- empty greeting (hidden when messages exist) -->
+    <section class="empty-state hidden" id="emptyState">
+      <div class="empty-glow"></div>
+      <div class="empty-mark">N</div>
+      <h1 class="empty-title">How can I help, <span class="gradient-text">today</span>?</h1>
+      <p class="empty-sub">Ask anything, or start with a suggestion below.</p>
+      <div class="suggests" id="suggests">
+        <button class="suggest chip" data-prompt="Explain quantum computing simply">
+          <span class="suggest-emoji">⚛️</span> Explain quantum computing simply
+        </button>
+        <button class="suggest chip" data-prompt="Write a haiku about the sea">
+          <span class="suggest-emoji">🌊</span> Write a haiku about the sea
+        </button>
+        <button class="suggest chip" data-prompt="Ideas for a weekend project">
+          <span class="suggest-emoji">🛠️</span> Ideas for a weekend project
+        </button>
+        <button class="suggest chip" data-prompt="Debug my regex">
+          <span class="suggest-emoji">🔍</span> Debug my regex
+        </button>
+      </div>
+    </section>
+
+    <!-- composer -->
+    <footer class="composer">
+      <div class="composer-inner glass">
+        <textarea id="input" rows="1" placeholder="Message Nexus…  (Enter to send · Shift+Enter for newline)"></textarea>
+        <button class="btn btn-primary send-btn" id="sendBtn" aria-label="send">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </div>
+      <div class="composer-hint muted">Powered by Pollinations · free, no key</div>
+    </footer>
+
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="toast-host" id="toastHost"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
