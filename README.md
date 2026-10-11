@@ -32,6 +32,35 @@ python -m http.server 8123
 # open http://localhost:8123/01-lingua-translate/   (an app)
 ```
 
+## Serve one app and keep the host awake (`server.js`)
+
+`node server.js` (Node 18+, no dependencies) serves **one** app folder on
+`PORT` (default `7860`), the way `serve -s <folder>` does, and every 15 minutes
+reaches its own address so a host that sleeps idle programs keeps this one up.
+
+```bash
+node server.js                        # a random NN-* app
+SHOWCASE_APP=09-nexus-chat node server.js
+```
+
+The address it reaches, in order:
+
+1. `KEEPALIVE_URL`, or `https://$SPACE_HOST` when the host sets it.
+2. The address a browser opened the page at. It is adopted only after a
+   request to it comes back to this same process, remembered in
+   `KEEPALIVE_STATE` (default `.keepalive.json`), and dropped after 3 failed
+   attempts in a row.
+3. `http://127.0.0.1:$PORT`.
+
+| Variable | Default | |
+|---|---|---|
+| `KEEPALIVE` | on | `0` / `off` turns it off |
+| `KEEPALIVE_MINUTES` | `15` | 1–180 |
+| `KEEPALIVE_URL` | – | address to reach, outranks everything |
+| `KEEPALIVE_STATE` | `.keepalive.json` | where the learned address is kept |
+
+`GET /__keepalive` shows what it is doing (address, source, status, last attempt).
+
 ## Deploy one app to a HuggingFace Static Space
 
 Each app folder is **self-contained** and already has a `README.md` with the

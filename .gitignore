@@ -9,6 +9,9 @@ desktop.ini
 # Dependencies (none tracked; safety net)
 node_modules/
 
+# server.js keep-awake state
+.keepalive.json
+
 # Logs / temp
 *.log
 .cache/
